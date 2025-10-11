@@ -31,3 +31,20 @@ if (!function_exists('base_path')) {
         return __DIR__ . '/../../' . ($path ? DIRECTORY_SEPARATOR . $path : $path);
     }
 }
+
+if (!function_exists('redirect')) {
+    function redirect($path)
+    {
+        header("Location: {$path}");
+        exit();
+    }
+}
+
+if (!function_exists('view')) {
+    function view($view, $data = [])
+    {
+        extract($data);
+
+        return require base_path("views/{$view}.view.php");
+    }
+}

@@ -1,47 +1,25 @@
 <?php
 // Password reset logic will go here
+$page_title = 'Reset Password - Lekki Luxury Short-Let';
+include_once __DIR__ . '/../../../views/partials/_header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reset Password - Matee Shortlet System</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
 
-    <header class="navbar">
-        <div class="logo">Matee</div>
-        <nav>
-            <a href="/">Home</a>
-        </nav>
-        <div class="auth-buttons">
-            <a href="/pages/auth/login.php"><button class="login">Login</button></a>
-        </div>
-    </header>
-
-    <div class="container auth-container">
-        <div class="card auth-card">
-            <h2>Reset Your Password</h2>
-            <form action="" method="post">
-                <div class="form-group">
-                    <label for="email">Enter your email address</label>
-                    <input type="email" id="email" name="email" required>
-                    <i class="fas fa-envelope form-icon"></i>
-                </div>
-                <button type="submit" class="btn-submit">Send Password Reset Link</button>
-            </form>
+    <div class="auth-page-wrapper">
+        <div class="container auth-container">
+            <div class="card auth-card">
+                <h2 class="section-title mb-4">Reset Password</h2>
+                <p class="text-center text-muted mb-4">Enter your email and we'll send you a link to get back into your account.</p>
+                <form action="" method="post">
+                    <div class="form-group">
+                        <i class="fas fa-envelope form-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <button type="submit" class="btn-submit mt-3">Send Password Reset Link</button>
+                </form>
+            </div>
         </div>
     </div>
 
-    <footer class="footer">
-        <p>&copy; 2024 Matee Shortlet System. All rights reserved.</p>
-    </footer>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="/js/main.js"></script>
-</body>
-</html>
+    <?php
+include_once __DIR__ . '/../../../views/partials/_footer.php';
+?>

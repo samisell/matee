@@ -1,25 +1,7 @@
 <?php
-// Admin dashboard logic will go here
+$page_title = 'Admin Dashboard';
+include_once __DIR__ . '/../../../views/partials/_header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="../../css/style.css">
-</head>
-<body>
-
-    <header class="navbar">
-        <div class="logo">Matee</div>
-        <nav>
-            <a href="../home.php">Home</a>
-        </nav>
-        <div class="auth-buttons">
-            <button class="login">Logout</button>
-        </div>
-    </header>
 
     <div class="container">
         <h1>Admin Dashboard</h1>

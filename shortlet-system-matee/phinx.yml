@@ -1,0 +1,15 @@
+paths:
+  migrations: database/migrations
+  seeds: database/seeders
+
+environments:
+  default_migration_table: phinxlog
+  default_environment: development
+  development:
+    adapter: mysql
+    host: 127.0.0.1
+    name: matee_db
+    user: root
+    pass: "root"
+    port: 8889
+    charset: utf8

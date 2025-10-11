@@ -1,61 +1,54 @@
 <?php
-// User dashboard logic will go here
+$page_title = 'My Dashboard';
+include_once __DIR__ . '/../../../views/partials/_header.php';
+
+// Protect this page: if user is not logged in, redirect to login
+if (!isset($_SESSION['user'])) { // Protection is now handled in the DashboardController
+    header('Location: /pages/auth/login.php');
+    exit();
+}
+
+$user = $_SESSION['user'];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Dashboard</title>
-    <link rel="stylesheet" href="../../css/style.css">
-</head>
-<body>
 
-    <header class="navbar">
-        <div class="logo">Matee</div>
-        <nav>
-            <a href="../home.php">Home</a>
-        </nav>
-        <div class="auth-buttons">
-            <button class="login">Logout</button>
-        </div>
-    </header>
-
+<!-- Page Header -->
+<section class="page-header-section" style="background-image: url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1600');">
     <div class="container">
-        <h1>User Dashboard</h1>
-        <div class="dashboard-container">
-            <aside class="sidebar">
-                <h3>Menu</h3>
-                <ul>
-                    <li><a href="#dashboard" class="active">Dashboard</a></li>
-                    <li><a href="#my-bookings">My Bookings</a></li>
-                    <li><a href="#my-properties">My Properties</a></li>
-                    <li><a href="#profile">Profile</a></li>
-                    <li><a href="#logout">Logout</a></li>
-                </ul>
-            </aside>
+        <h1 class="luxury-title">My <span class="gold-text">Dashboard</span></h1>
+        <p class="subtitle">Welcome back, <?= htmlspecialchars($user['name']) ?>!</p>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-grid">
             <main class="main-content">
+                <div class="greeting-card">
+                    <h4 class="mb-3">Hello, <?= htmlspecialchars($user['name']) ?>!</h4>
+                    <p class="mb-0">From here you can manage your bookings and view your profile.</p>
+                </div>
                 <div class="grid">
                     <div class="card">
-                        <h4>Upcoming Bookings</h4>
-                        <p>You have 2 upcoming bookings.</p>
+                        <h4 class="feature-title"><i class="fas fa-suitcase-rolling" style="color: var(--primary);"></i> Upcoming Bookings</h4>
+                        <p>You have <strong>2</strong> upcoming bookings.</p>
+                        <a href="#" class="btn btn-sm btn-outline-dark mt-2">View Bookings</a>
                     </div>
                     <div class="card">
-                        <h4>Listed Properties</h4>
-                        <p>You have 5 properties listed.</p>
+                        <h4 class="feature-title"><i class="fas fa-history" style="color: var(--primary);"></i> Booking History</h4>
+                        <p>You have stayed with us <strong>5</strong> times.</p>
+                        <a href="#" class="btn btn-sm btn-outline-dark mt-2">View History</a>
                     </div>
                     <div class="card">
-                        <h4>Recent Messages</h4>
-                        <p>3 new messages.</p>
+                        <h4 class="feature-title"><i class="fas fa-envelope" style="color: var(--primary);"></i> Messages</h4>
+                        <p>You have <strong>3</strong> unread messages.</p>
+                        <a href="#" class="btn btn-sm btn-outline-dark mt-2">Read Messages</a>
                     </div>
                 </div>
             </main>
         </div>
     </div>
+</section>
 
-    <footer class="footer">
-        <p>&copy; 2024 Matee Shortlet System. All rights reserved.</p>
-    </footer>
-
-</body>
-</html>
+<?php
+include_once __DIR__ . '/../../../views/partials/_footer.php';
+?>

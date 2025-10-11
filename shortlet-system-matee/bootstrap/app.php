@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../vendor/illuminate/support/helpers.php';
 require_once __DIR__ . '/../app/Helpers/functions.php';
 
 use Illuminate\Database\Capsule\Manager as Capsule;
