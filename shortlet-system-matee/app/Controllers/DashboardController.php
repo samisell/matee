@@ -27,33 +27,39 @@ class DashboardController
             // We can check for a specific form submission to decide what to do.
             // Here, we assume a form field like <input type="hidden" name="action" value="create_booking">
             // is used to differentiate a booking request from a profile update.
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'create_booking') {
-            $property = Property::find($_POST['property_id']);
-            if (!$property) {
-                $_SESSION['error_message'] = 'Property not found.';
-                header('Location: /dashboard');
-                exit();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (isset($_POST['action']) && $_POST['action'] === 'create_booking') {
+                if (isset($_POST['payment_method']) && $_POST['payment_method'] !== 'offline') {
+                    // The form submission will be handled by the PaymentController, so we can just create the booking and redirect
+                    $booking = new Booking();
+                    $booking->guest_id = $_SESSION['user']['id'];
+                    $booking->property_id = $_POST['property_id'];
+                    $booking->start_date = $_POST['start_date'];
+                    $booking->end_date = $_POST['end_date'];
+                    $booking->number_of_guests = $_POST['number_of_guests'];
+
+                    $property = Property::find($_POST['property_id']);
+                    if (!$property) {
+                        $_SESSION['error_message'] = 'Property not found.';
+                        header('Location: /dashboard');
+                        exit();
+                    }
+
+                    $start_date = new \DateTime($_POST['start_date']);
+                    $end_date = new \DateTime($_POST['end_date']);
+                    $number_of_nights = $end_date->diff($start_date)->format("%a");
+                    $booking->total_amount = $property->price * $number_of_nights;
+
+                    $booking->payment_method = $_POST['payment_method'];
+                    $booking->status = 'pending';
+                    $booking->save();
+
+                    $_SESSION['booking_id'] = $booking->id;
+
+                    header('Location: /payment/process');
+                    exit();
+                }
             }
-
-            $booking = new Booking();
-            $booking->guest_id = $_SESSION['user']['id'];
-            $booking->property_id = $_POST['property_id'];
-            $booking->start_date = $_POST['start_date'];
-            $booking->end_date = $_POST['end_date'];
-            $booking->number_of_guests = $_POST['number_of_guests'];
-
-            $start_date = new \DateTime($_POST['start_date']);
-            $end_date = new \DateTime($_POST['end_date']);
-            $number_of_nights = $end_date->diff($start_date)->format("%a");
-            $booking->total_amount = $property->price * $number_of_nights;
-
-            $booking->payment_method = $_POST['payment_method'];
-            $booking->status = 'pending'; // or any default status
-            $booking->save();
-
-            $_SESSION['success_message'] = 'Booking created successfully!';
-            header('Location: /dashboard');
-            exit();
         }
 
             // Default POST action is to update the profile

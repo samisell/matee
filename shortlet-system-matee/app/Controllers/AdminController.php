@@ -53,8 +53,11 @@ class AdminController
     public function settings()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            foreach ($_POST as $key => $value) {
-                Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+            $keys = ['site_title', 'bank_name', 'account_number', 'account_name', 'flutterwave_public_key', 'flutterwave_secret_key', 'paystack_public_key', 'paystack_secret_key', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass'];
+            foreach ($keys as $key) {
+                if (isset($_POST[$key])) {
+                    Setting::updateOrCreate(['key' => $key], ['value' => $_POST[$key]]);
+                }
             }
             return redirect('/admin/settings');
         }

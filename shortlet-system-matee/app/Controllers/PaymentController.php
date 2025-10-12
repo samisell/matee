@@ -14,7 +14,11 @@ class PaymentController
     {
         Auth::check();
 
-        $booking = Booking::find($_POST['booking_id']);
+        if (!isset($_SESSION['booking_id'])) {
+            return redirect('/dashboard?error=missing_booking');
+        }
+
+        $booking = Booking::find($_SESSION['booking_id']);
 
         if (!$booking || $booking->guest_id !== Auth::id()) {
             return view('404');

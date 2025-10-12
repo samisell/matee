@@ -40,6 +40,6 @@ $router->post('dashboard/change-password', 'DashboardController@changePassword')
 // Payment
 $router->get('payment', 'PaymentController@show');
 $router->post('payment/upload', 'PaymentController@upload');
-$router->post('payment/process', 'PaymentController@process');
+$router->get('payment/process', 'PaymentController@process');
 $router->get('payment/callback/flutterwave', 'PaymentController@paymentCallbackFlutterwave');
 $router->get('payment/callback/paystack', 'PaymentController@paymentCallbackPaystack');
